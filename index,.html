@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexilo - Smart Digital Products, Tailored For You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nexilo-blue': '#2563EB',
+                        'nexilo-dark': '#1F2937',
+                        'nexilo-green': '#10B981',
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+        }
+
+        .process-step {
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50px;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #2563EB, #10B981);
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .nav-link.active {
+            color: #2563EB;
+            font-weight: 600;
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .tech-icon {
+            transition: all 0.3s ease;
+        }
+
+        .tech-icon:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        .portfolio-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(16, 185, 129, 0.9));
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .team-card {
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="font-montserrat bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-nexilo-dark">Nexilo</div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" onclick="showPage('home')"
+                            class="nav-link active text-nexilo-dark hover:text-nexilo-blue font-medium transition-colors duration-300">Home</a>
+                        <a href="#" onclick="showPage('services')"
+                            class="nav-link text-nexilo-dark hover:text-nexilo-blue font-medium transition-colors duration-300">Services</a>
+                        <a href="#" onclick="showPage('portfolio')"
+                            class="nav-link text-nexilo-dark hover:text-nexilo-blue font-medium transition-colors duration-300">Portfolio</a>
+                        <a href="#" onclick="showPage('about')"
+                            class="nav-link text-nexilo-dark hover:text-nexilo-blue font-medium transition-colors duration-300">About
+                            Us</a>
+                        <a href="#" onclick="showPage('contact')"
+                            class="nav-link text-nexilo-dark hover:text-nexilo-blue font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-nexilo-dark" aria-label="Open mobile menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" onclick="showPage('home')"
+                    class="block px-3 py-2 text-nexilo-dark hover:text-nexilo-blue">Home</a>
+                <a href="#" onclick="showPage('services')"
+                    class="block px-3 py-2 text-nexilo-dark hover:text-nexilo-blue">Services</a>
+                <a href="#" onclick="showPage('portfolio')"
+                    class="block px-3 py-2 text-nexilo-dark hover:text-nexilo-blue">Portfolio</a>
+                <a href="#" onclick="showPage('about')"
+                    class="block px-3 py-2 text-nexilo-dark hover:text-nexilo-blue">About Us</a>
+                <a href="#" onclick="showPage('contact')"
+                    class="block px-3 py-2 text-nexilo-dark hover:text-nexilo-blue">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp">
+        <a href="https://wa.me/1234567890" target="_blank"
+            class="bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors duration-300 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.700" />
+            </svg>
+        </a>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero-gradient pt-20 pb-16 min-h-screen flex items-center text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-left animate-slide-up">
+                        <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                            Smart Digital Products,
+                            <span class="text-nexilo-green">Tailored For You</span>
+                        </h1>
+                        <p class="text-xl mb-8 leading-relaxed opacity-90">
+                            From brand to backend, we build what scales.
+                        </p>
+                        <button onclick="showPage('contact')"
+                            class="bg-nexilo-green text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                            Talk to Our Team
+                        </button>
+                    </div>
+                    <div class="relative animate-float">
+                        <div class="relative w-full h-96">
+                            <svg class="w-full h-full" viewBox="0 0 400 400" fill="none">
+                                <!-- Phone mockup -->
+                                <rect x="120" y="50" width="160" height="300" rx="20" fill="white" opacity="0.9" />
+                                <rect x="130" y="80" width="140" height="8" rx="4" fill="#2563EB" />
+                                <rect x="130" y="100" width="100" height="6" rx="3" fill="#E5E7EB" />
+                                <rect x="130" y="115" width="120" height="6" rx="3" fill="#E5E7EB" />
+                                <rect x="130" y="140" width="140" height="80" rx="8" fill="#F3F4F6" />
+                                <rect x="130" y="240" width="140" height="40" rx="20" fill="#10B981" />
+                                <circle cx="200" cy="320" r="15" fill="#2563EB" />
+
+                                <!-- Floating elements -->
+                                <circle cx="80" cy="120" r="20" fill="#10B981" opacity="0.3"
+                                    class="animate-float-delayed" />
+                                <rect x="300" y="200" width="30" height="30" rx="6" fill="#2563EB" opacity="0.3"
+                                    class="animate-float" />
+                                <circle cx="320" cy="100" r="15" fill="white" opacity="0.5"
+                                    class="animate-float-delayed" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Logo Strip -->
+        <section class="py-12 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <p class="text-gray-600 font-medium">Trusted by innovative companies</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60">
+                    <div class="text-center hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-24 h-12 bg-gray-200 rounded mx-auto flex items-center justify-center">
+                            <span class="font-bold text-gray-500">LOGO</span>
+                        </div>
+                    </div>
+                    <div class="text-center hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-24 h-12 bg-gray-200 rounded mx-auto flex items-center justify-center">
+                            <span class="font-bold text-gray-500">BRAND</span>
+                        </div>
+                    </div>
+                    <div class="text-center hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-24 h-12 bg-gray-200 rounded mx-auto flex items-center justify-center">
+                            <span class="font-bold text-gray-500">CORP</span>
+                        </div>
+                    </div>
+                    <div class="text-center hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-24 h-12 bg-gray-200 rounded mx-auto flex items-center justify-center">
+                            <span class="font-bold text-gray-500">TECH</span>
+                        </div>
+                    </div>
+                    <div class="text-center hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-24 h-12 bg-gray-200 rounded mx-auto flex items-center justify-center">
+                            <span class="font-bold text-gray-500">START</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Overview -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-fade-in">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">What We Build</h2>
+                    <p class="text-xl text-gray-600">Full-stack solutions for modern businesses</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="service-card bg-white p-8 rounded-xl shadow-lg">
+                        <div
+                            class="w-16 h-16 bg-nexilo-blue bg-opacity-10 rounded-lg flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-nexilo-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Web Development</h3>
+                        <p class="text-gray-600">React, MERN stack, responsive design</p>
+                    </div>
+                    <div class="service-card bg-white p-8 rounded-xl shadow-lg">
+                        <div
+                            class="w-16 h-16 bg-nexilo-green bg-opacity-10 rounded-lg flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-nexilo-green" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">App Development</h3>
+                        <p class="text-gray-600">Flutter, cross-platform mobile apps</p>
+                    </div>
+                    <div class="service-card bg-white p-8 rounded-xl shadow-lg">
+                        <div
+                            class="w-16 h-16 bg-purple-500 bg-opacity-10 rounded-lg flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">UI/UX Design</h3>
+                        <p class="text-gray-600">Figma, user-centered design</p>
+                    </div>
+                    <div class="service-card bg-white p-8 rounded-xl shadow-lg">
+                        <div
+                            class="w-16 h-16 bg-orange-500 bg-opacity-10 rounded-lg flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Backend Development</h3>
+                        <p class="text-gray-600">Node.js, Laravel, scalable APIs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How We Work Process -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">How We Work</h2>
+                    <p class="text-xl text-gray-600">Our proven 4-step process</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="process-step text-center">
+                        <div
+                            class="w-20 h-20 bg-nexilo-blue rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white text-2xl font-bold">1</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Discover</h3>
+                        <p class="text-gray-600">Understanding your vision and requirements</p>
+                    </div>
+                    <div class="process-step text-center">
+                        <div
+                            class="w-20 h-20 bg-nexilo-green rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white text-2xl font-bold">2</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Design</h3>
+                        <p class="text-gray-600">Creating wireframes and visual designs</p>
+                    </div>
+                    <div class="process-step text-center">
+                        <div class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white text-2xl font-bold">3</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Develop</h3>
+                        <p class="text-gray-600">Building with cutting-edge technology</p>
+                    </div>
+                    <div class="process-step text-center">
+                        <div class="w-20 h-20 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white text-2xl font-bold">4</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Deliver</h3>
+                        <p class="text-gray-600">Launch and ongoing support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Portfolio -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">Featured Work</h2>
+                    <p class="text-xl text-gray-600">Recent projects we're proud of</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-nexilo-blue to-nexilo-green"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">E-commerce Platform</h4>
+                                <p class="mb-4">MERN Stack + Payment Integration</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">Modern E-commerce</h3>
+                            <p class="text-gray-600">Full-stack solution with admin panel</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-500"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">Mobile Banking App</h4>
+                                <p class="mb-4">Flutter + Firebase Backend</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">Banking Mobile App</h3>
+                            <p class="text-gray-600">Secure financial transactions</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-orange-500 to-red-500"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">Brand Identity</h4>
+                                <p class="mb-4">Complete visual identity system</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">Corporate Branding</h3>
+                            <p class="text-gray-600">Logo, website, and marketing materials</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button onclick="showPage('portfolio')"
+                        class="bg-nexilo-blue text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300">
+                        See All Projects
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Nexilo -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">Why Choose Nexilo</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-nexilo-blue bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🏆</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-nexilo-dark mb-2">Premium Quality</h3>
+                        <p class="text-gray-600">Enterprise-grade solutions</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-nexilo-green bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">👥</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-nexilo-dark mb-2">Expert Team</h3>
+                        <p class="text-gray-600">Skilled full-stack developers</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-purple-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">💰</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-nexilo-dark mb-2">Fair Pricing</h3>
+                        <p class="text-gray-600">Transparent, competitive rates</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-orange-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">⚡</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-nexilo-dark mb-2">Latest Tech</h3>
+                        <p class="text-gray-600">Cutting-edge technology stack</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">Client Success Stories</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex mb-4">
+                            <span class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</span>
+                        </div>
+                        <p class="text-gray-700 mb-6 italic text-lg">"Nexilo transformed our business with a stunning
+                            e-commerce platform. Sales increased by 300% in the first month!"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-nexilo-blue rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">AS</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-nexilo-dark">Ahmed Sakib</p>
+                                <p class="text-gray-600 text-sm">CEO, TechMart BD</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex mb-4">
+                            <span class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</span>
+                        </div>
+                        <p class="text-gray-700 mb-6 italic text-lg">"Professional team, excellent communication, and
+                            delivered exactly what we envisioned. Highly recommended!"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-nexilo-green rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">RF</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-nexilo-dark">Rashida Fatima</p>
+                                <p class="text-gray-600 text-sm">Founder, Digital Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Banner CTA -->
+        <section class="py-20 bg-nexilo-dark text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold mb-6">Have an idea? Let's build it.</h2>
+                <p class="text-xl mb-8 opacity-90">Ready to transform your vision into reality? Let's discuss your
+                    project.</p>
+                <button onclick="showPage('contact')"
+                    class="bg-nexilo-green text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Get a Free Consultation
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services-page" class="page-section">
+        <section class="pt-20 pb-16 bg-nexilo-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl font-bold mb-6">What We Build, Builds You</h1>
+                <p class="text-xl opacity-90">Comprehensive digital solutions for modern businesses</p>
+            </div>
+        </section>
+
+        <!-- Web Development -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold text-nexilo-dark mb-6">Web Development</h2>
+                        <p class="text-lg text-gray-600 mb-6">Modern, responsive websites that drive results. We use the
+                            latest technologies to create fast, secure, and scalable web applications.</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-blue rounded-full mr-3"></span>
+                                <span>React & Next.js for dynamic frontends</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-blue rounded-full mr-3"></span>
+                                <span>MERN stack for full-stack applications</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-blue rounded-full mr-3"></span>
+                                <span>WordPress for content management</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-blue rounded-full mr-3"></span>
+                                <span>E-commerce solutions with payment integration</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-nexilo-blue to-nexilo-green rounded-xl p-8 text-white">
+                        <div class="text-center">
+                            <svg class="w-24 h-24 mx-auto mb-4 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <h3 class="text-2xl font-bold mb-2">Responsive Design</h3>
+                            <p class="opacity-90">Perfect on every device</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Development -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="bg-gradient-to-br from-nexilo-green to-blue-500 rounded-xl p-8 text-white">
+                        <div class="text-center">
+                            <svg class="w-24 h-24 mx-auto mb-4 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                            <h3 class="text-2xl font-bold mb-2">Cross-Platform</h3>
+                            <p class="opacity-90">One codebase, multiple platforms</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-4xl font-bold text-nexilo-dark mb-6">Mobile App Development</h2>
+                        <p class="text-lg text-gray-600 mb-6">Native-quality mobile apps using Flutter. Reach both iOS
+                            and Android users with a single, powerful codebase.</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-green rounded-full mr-3"></span>
+                                <span>Flutter for cross-platform development</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-green rounded-full mr-3"></span>
+                                <span>Firebase backend integration</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-green rounded-full mr-3"></span>
+                                <span>Push notifications & real-time features</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-nexilo-green rounded-full mr-3"></span>
+                                <span>App Store & Play Store deployment</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UI/UX Design -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold text-nexilo-dark mb-6">UI/UX Design</h2>
+                        <p class="text-lg text-gray-600 mb-6">User-centered design that converts. We create intuitive
+                            interfaces that users love and businesses profit from.</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                <span>Figma prototyping & design systems</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                <span>User research & testing</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                <span>Wireframing & user journey mapping</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                <span>Brand identity & visual design</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl p-8 text-white">
+                        <div class="text-center">
+                            <svg class="w-24 h-24 mx-auto mb-4 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z" />
+                            </svg>
+                            <h3 class="text-2xl font-bold mb-2">User-Centered</h3>
+                            <p class="opacity-90">Designed for conversion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Backend Development -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="bg-gradient-to-br from-orange-500 to-red-500 rounded-xl p-8 text-white">
+                        <div class="text-center">
+                            <svg class="w-24 h-24 mx-auto mb-4 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                            </svg>
+                            <h3 class="text-2xl font-bold mb-2">Scalable APIs</h3>
+                            <p class="opacity-90">Built for growth</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-4xl font-bold text-nexilo-dark mb-6">Backend Development</h2>
+                        <p class="text-lg text-gray-600 mb-6">Robust, scalable backend systems that power your
+                            applications. From APIs to databases, we build the foundation for success.</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                <span>Node.js & Express.js APIs</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                <span>Laravel PHP development</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                <span>MySQL & MongoDB databases</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                <span>Cloud deployment & DevOps</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">Our Tech Stack</h2>
+                    <p class="text-xl text-gray-600">We use the latest and most reliable technologies</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-blue-600 font-bold text-lg">React</span>
+                        </div>
+                        <p class="text-sm text-gray-600">React</p>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-green-600 font-bold text-lg">Node</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Node.js</p>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-purple-600 font-bold text-lg">PHP</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Laravel</p>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-blue-600 font-bold text-lg">Flutter</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Flutter</p>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-orange-600 font-bold text-lg">Figma</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Figma</p>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-yellow-600 font-bold text-lg">Firebase</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Firebase</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-nexilo-dark text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold mb-6">Let's discuss your next project</h2>
+                <p class="text-xl mb-8 opacity-90">Ready to bring your ideas to life? Get in touch with our team.</p>
+                <button onclick="showPage('contact')"
+                    class="bg-nexilo-green text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-600 transform hover:scale-105 transition-all duration-300">
+                    Start Your Project
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio-page" class="page-section">
+        <section class="pt-20 pb-16 bg-nexilo-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl font-bold mb-6">Our Portfolio</h1>
+                <p class="text-xl opacity-90">Showcasing our best work and client success stories</p>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <section class="py-8 bg-white border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-center space-x-4">
+                    <button onclick="filterProjects('all')"
+                        class="filter-btn active bg-nexilo-blue text-white px-6 py-2 rounded-lg font-semibold">All</button>
+                    <button onclick="filterProjects('web')"
+                        class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-300">Web</button>
+                    <button onclick="filterProjects('app')"
+                        class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-300">App</button>
+                    <button onclick="filterProjects('design')"
+                        class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-300">Design</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Grid -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                    <!-- Web Projects -->
+                    <div class="portfolio-item web portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-nexilo-blue to-nexilo-green"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">E-commerce Platform</h4>
+                                <p class="mb-4">MERN Stack + Stripe Integration</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">TechMart E-commerce</h3>
+                            <p class="text-gray-600 mb-4">Full-stack e-commerce solution with admin panel, payment
+                                integration, and inventory management.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">React</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Node.js</span>
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item web portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-purple-500 to-blue-500"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">Corporate Website</h4>
+                                <p class="mb-4">WordPress + Custom Theme</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">Digital Solutions Corp</h3>
+                            <p class="text-gray-600 mb-4">Professional corporate website with CMS, blog, and contact
+                                management system.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">WordPress</span>
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">PHP</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Projects -->
+                    <div class="portfolio-item app portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-green-500 to-blue-500"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">Banking Mobile App</h4>
+                                <p class="mb-4">Flutter + Firebase</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">SecureBank Mobile</h3>
+                            <p class="text-gray-600 mb-4">Secure mobile banking app with biometric authentication and
+                                real-time transactions.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Flutter</span>
+                                <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm">Firebase</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Dart</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item app portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-orange-500 to-red-500"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">Food Delivery App</h4>
+                                <p class="mb-4">Flutter + Real-time Tracking</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">QuickEats Delivery</h3>
+                            <p class="text-gray-600 mb-4">Food delivery app with GPS tracking, payment integration, and
+                                restaurant management.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Flutter</span>
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">Maps API</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Payment</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Design Projects -->
+                    <div class="portfolio-item design portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-pink-500 to-purple-500"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">Brand Identity</h4>
+                                <p class="mb-4">Complete Visual System</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">InnovateLab Branding</h3>
+                            <p class="text-gray-600 mb-4">Complete brand identity including logo, color palette,
+                                typography, and marketing materials.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded text-sm">Figma</span>
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">Branding</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item design portfolio-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-yellow-500 to-orange-500"></div>
+                        <div class="portfolio-overlay">
+                            <div class="text-center text-white">
+                                <h4 class="text-xl font-semibold mb-2">UI/UX Design</h4>
+                                <p class="mb-4">SaaS Dashboard Design</p>
+                                <button class="bg-white text-nexilo-blue px-4 py-2 rounded-lg font-semibold">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-nexilo-dark mb-2">Analytics Dashboard</h3>
+                            <p class="text-gray-600 mb-4">Modern SaaS dashboard design with data visualization and
+                                user-friendly interface.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">Figma</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">UI Design</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">UX Research</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT US PAGE -->
+    <div id="about-page" class="page-section">
+        <section class="pt-20 pb-16 bg-nexilo-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl font-bold mb-6">About Nexilo</h1>
+                <p class="text-xl opacity-90">Building digital excellence since day one</p>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section class="py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-6">Our Story</h2>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                        Nexilo was born from a simple belief: every business deserves exceptional digital solutions.
+                        Founded by a team of passionate developers and designers, we've grown from a small startup to a
+                        trusted partner for businesses across Bangladesh and beyond.
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Our mission is to bridge the gap between innovative technology and practical business solutions.
+                        We don't just build websites and apps – we create digital experiences that drive growth, enhance
+                        user engagement, and deliver measurable results for our clients.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">Our Core Values</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-nexilo-blue bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl">🤝</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Trust</h3>
+                        <p class="text-gray-600">Building lasting relationships through transparency and reliability</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-nexilo-green bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl">⚡</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Speed</h3>
+                        <p class="text-gray-600">Fast delivery without compromising on quality</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-purple-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl">💻</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Clean Code</h3>
+                        <p class="text-gray-600">Writing maintainable, scalable, and efficient code</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-orange-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl">😊</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-nexilo-dark mb-3">Client Happiness</h3>
+                        <p class="text-gray-600">Your success is our success</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet The Team -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-nexilo-dark mb-4">Meet The Nexilo Crew</h2>
+                    <p class="text-xl text-gray-600">The talented individuals behind our success</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="team-card bg-white p-8 rounded-xl shadow-lg text-center">
+                        <div
+                            class="w-32 h-32 bg-gradient-to-br from-nexilo-blue to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-white text-3xl font-bold">AZ</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-nexilo-dark mb-2">Abu Zahed</h3>
+                        <p class="text-nexilo-blue font-medium mb-4">Backend Developer</p>
+                        <p class="text-gray-600 mb-6">Expert in Node.js, Laravel, and database architecture. Builds
+                            robust and scalable backend systems.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-nexilo-blue hover:text-blue-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="text-nexilo-blue hover:text-blue-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="team-card bg-white p-8 rounded-xl shadow-lg text-center">
+                        <div
+                            class="w-32 h-32 bg-gradient-to-br from-nexilo-green to-green-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-white text-3xl font-bold">AD</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-nexilo-dark mb-2">Arnub Datta</h3>
+                        <p class="text-nexilo-green font-medium mb-4">Flutter Developer</p>
+                        <p class="text-gray-600 mb-6">Specializes in cross-platform mobile app development with Flutter
+                            and Firebase integration.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-nexilo-green hover:text-green-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="text-nexilo-green hover:text-green-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="team-card bg-white p-8 rounded-xl shadow-lg text-center">
+                        <div
+                            class="w-32 h-32 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-white text-3xl font-bold">AH</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-nexilo-dark mb-2">Amir Hamja</h3>
+                        <p class="text-purple-500 font-medium mb-4">UI/UX Designer</p>
+                        <p class="text-gray-600 mb-6">Creates beautiful and intuitive user interfaces with a focus on
+                            user experience and conversion optimization.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-purple-500 hover:text-purple-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="text-purple-500 hover:text-purple-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="team-card bg-white p-8 rounded-xl shadow-lg text-center">
+                        <div
+                            class="w-32 h-32 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-white text-3xl font-bold">J</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-nexilo-dark mb-2">Jihanur</h3>
+                        <p class="text-orange-500 font-medium mb-4">MERN Stack Developer</p>
+                        <p class="text-gray-600 mb-6">Full-stack developer specializing in MongoDB, Express.js, React,
+                            and Node.js applications.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-orange-500 hover:text-orange-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="text-orange-500 hover:text-orange-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="team-card bg-white p-8 rounded-xl shadow-lg text-center md:col-span-2 lg:col-span-1">
+                        <div
+                            class="w-32 h-32 bg-gradient-to-br from-nexilo-dark to-gray-700 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-white text-3xl font-bold">N</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-nexilo-dark mb-2">Nexilo Lead</h3>
+                        <p class="text-nexilo-dark font-medium mb-4">Lead Strategist</p>
+                        <p class="text-gray-600 mb-6">Project management, client relations, and strategic planning to
+                            ensure successful project delivery.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-nexilo-dark hover:text-gray-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="text-nexilo-dark hover:text-gray-700">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page-section">
+        <section class="pt-20 pb-16 bg-nexilo-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl font-bold mb-6">Ready to start? We are.</h1>
+                <p class="text-xl opacity-90">Let's discuss your project and bring your ideas to life</p>
+            </div>
+        </section>
+
+        <!-- Contact Form & Info -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h2 class="text-3xl font-bold text-nexilo-dark mb-6">Send us a message</h2>
+                        <form class="space-y-6" onsubmit="handleContactSubmit(event)">
+                            <div>
+                                <label class="block text-sm font-medium text-nexilo-dark mb-2">Name *</label>
+                                <input type="text" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexilo-blue focus:border-transparent transition-colors duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-nexilo-dark mb-2">Email *</label>
+                                <input type="email" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexilo-blue focus:border-transparent transition-colors duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-nexilo-dark mb-2">Service Needed</label>
+                                <select
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexilo-blue focus:border-transparent transition-colors duration-300">
+                                    <option>Web Development</option>
+                                    <option>Mobile App Development</option>
+                                    <option>UI/UX Design</option>
+                                    <option>Backend Development</option>
+                                    <option>Complete Digital Solution</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-nexilo-dark mb-2">Project Details *</label>
+                                <textarea rows="4" required
+                                    placeholder="Tell us about your project, timeline, and requirements..."
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexilo-blue focus:border-transparent transition-colors duration-300"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-nexilo-blue text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300 transform hover:scale-105">
+                                Send Message (Demo)
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-3xl font-bold text-nexilo-dark mb-6">Get in Touch</h2>
+                            <p class="text-lg text-gray-600 mb-8">Ready to transform your digital presence? We're here
+                                to help you every step of the way.</p>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <a href="https://wa.me/1234567890" target="_blank"
+                                class="flex items-center hover:bg-gray-50 transition-colors duration-300 rounded-lg p-2">
+                                <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                            window.__CF$cv$params={r:'95fbcfe9a24c4e9d',t:'MTc1MjYwOTI3Mi4wMDAwMDA='};var a=document.createElement('
+                                            script');a.nonce='' ;a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js'
+                                            ;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var
+                                            a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute'
+                                            ;a.style.top=0;a.style.left=0;a.style.border='none'
+                                            ;a.style.visibility='hidden'
+                                            ;document.body.appendChild(a);if('loading'!==document.readyState)c();else
+                                            if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var
+                                            e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884z"
+                                        />
